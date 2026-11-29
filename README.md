@@ -24,7 +24,7 @@ To get more help on the Angular CLI use `ng help` or go check out the [Angular C
 
 ## CI and container deployment
 
-The GitHub Actions workflow runs ESLint, Jest unit tests, and a production build on pull requests and pushes to `main`. It builds a Docker image on every run and publishes it to GitHub Container Registry (`ghcr.io/<owner>/taskana-web`) for pushes to `main` and version tags (`v*`). The image is served by unprivileged Nginx on port `8080`; `/healthz` is available for Kubernetes health probes and Angular routes fall back to `index.html`.
+The GitHub Actions workflow runs ESLint, Jest unit tests, and a production build on pull requests and pushes to `main`. It builds a Docker image on every run and publishes `huydev38/taskana-web` to Docker Hub for pushes to `main` and version tags (`v*`). Add repository Actions secrets named `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` to enable publishing. The image is served by unprivileged Nginx on port `8080`; `/healthz` is available for Kubernetes health probes and Angular routes fall back to `index.html`.
 
 To enable SonarQube analysis, add a repository Actions secret named `SONAR_TOKEN`. The workflow uses `https://sonar.huydev38.id.vn` and the project key in `sonar-project.properties`; the project must exist on that SonarQube instance and be accessible to the token.
 
