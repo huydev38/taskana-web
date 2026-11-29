@@ -21,3 +21,11 @@ Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+
+## CI and container deployment
+
+The GitHub Actions workflow runs ESLint, Jest unit tests, and a production build on pull requests and pushes to `main`. It builds a Docker image on every run and publishes it to GitHub Container Registry (`ghcr.io/<owner>/taskana-web`) for pushes to `main` and version tags (`v*`). The image is served by unprivileged Nginx on port `8080`; `/healthz` is available for Kubernetes health probes and Angular routes fall back to `index.html`.
+
+To enable SonarQube analysis, add a repository Actions secret named `SONAR_TOKEN`. The workflow uses `https://sonar.huydev38.id.vn` and the project key in `sonar-project.properties`; the project must exist on that SonarQube instance and be accessible to the token.
+
+The frontend loads `environments/data-sources/environment-information.json` at runtime to configure its Taskana API and logout URLs. For Kubernetes, provide this file through a ConfigMap mounted at `/usr/share/nginx/html/environments/data-sources/environment-information.json` and set the URLs to values reachable from users' browsers (for example, same-origin paths routed by the Ingress). The image listens on port `8080`.

@@ -10,8 +10,7 @@ module.exports = {
   testMatch: ['**/+(*.)+(spec).+(ts)'],
   setupFilesAfterEnv: ['<rootDir>/src/test.ts'],
   collectCoverage: true,
-  coverageReporters: ['text'],
-  // coverageReporters: ['html', 'text'],
+  coverageReporters: ['text', 'lcov'],
   coverageDirectory: 'coverage/taskana-web',
   moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths || {}, {
     prefix: `<rootDir>/${compilerOptions.baseUrl}/`
