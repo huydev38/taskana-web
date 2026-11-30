@@ -37,6 +37,10 @@ export class StartupService {
           if (jsonFile && jsonFile.taskanaLogoutUrl) {
             environment.taskanaLogoutUrl = jsonFile.taskanaLogoutUrl;
           }
+
+          if (jsonFile && jsonFile.taskanaLoginUrl) {
+            environment.taskanaLoginUrl = jsonFile.taskanaLoginUrl;
+          }
         })
       )
       .toPromise()
@@ -54,8 +58,8 @@ export class StartupService {
   private loadEnvironment() {
     return this.getEnvironmentFilePromise()
       .then(() => this.taskanaEngineService.getUserInformation())
-      .catch((error) => {
-        // this.window.nativeWindow.location.href = environment.taskanaRestUrl + '/login';
+      .catch(() => {
+        this.window.nativeWindow.location.href = environment.taskanaLoginUrl;
       });
   }
 }

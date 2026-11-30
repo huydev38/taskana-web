@@ -42,10 +42,14 @@ export class HttpClientInterceptor implements HttpInterceptor {
         () => {},
         (error) => {
           this.requestInProgressService.setRequestInProgress(false);
-          if (
-            error.status !== 404 &&
-            (!(error instanceof HttpErrorResponse) || error.url.indexOf('environment-information.json') === -1)
-          ) {
+          const wasRedirectedToLogin =
+            error instanceof HttpErrorResponse &&
+            error.status >= 200 &&
+            error.status < 300 &&
+            error.url?.endsWith('/login');
+          const isEnvironmentInformationRequest =
+            error instanceof HttpErrorResponse && error.url?.includes('environment-information.json');
+          if (!wasRedirectedToLogin && error.status !== 404 && !isEnvironmentInformationRequest) {
             const { key, messageVariables } = error.error.error || {
               key: 'FALLBACK',
               messageVariables: {}

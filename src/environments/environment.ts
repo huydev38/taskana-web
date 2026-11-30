@@ -6,5 +6,6 @@
 export const environment = {
   production: false,
   taskanaRestUrl: '',
-  taskanaLogoutUrl: ''
+  taskanaLogoutUrl: '',
+  taskanaLoginUrl: '/taskana/login'
 };
